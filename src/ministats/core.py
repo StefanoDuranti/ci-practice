@@ -28,3 +28,9 @@ def moving_average(values: list[float], window: int) -> list[float]:
         total += values[i] - values[i - window]
         result.append(total / window)
     return result
+
+def variance(values: list[float]) -> float:
+    if not values:
+        raise ValueError("variance() of an empty list")
+    m = mean(values)
+    return sum((x - m) ** 2 for x in values) / len(values)
