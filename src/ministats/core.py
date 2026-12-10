@@ -25,6 +25,6 @@ def moving_average(values: list[float], window: int) -> list[float]:
     total = sum(values[:window])
     result = [total / window]
     for i in range(window, len(values)):
-        total += values[i] - values[i - window + 1]
+        total += values[i] - values[i - window]
         result.append(total / window)
     return result
